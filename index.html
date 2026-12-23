@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,14 +7,179 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --bg-alt: #efede8;
+      --surface: #ffffff;
+      --pill-bg: #141418;
+      --pill-ink: #ffffff;
+      --ink: #121216;
+      --muted: #5a5a66;
+      --line: rgba(18, 18, 22, 0.14);
+      --accent: #6d4aff;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0b0e;
+      --bg-alt: #111116;
+      --surface: #17171f;
+      --pill-bg: #f5f5f7;
+      --pill-ink: #0b0b0e;
+      --ink: #f5f5f7;
+      --muted: #a2a2b0;
+      --line: rgba(255, 255, 255, 0.14);
+      --accent: #f5c518;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+    .brand .dot { color: var(--accent); font-style: normal; }
+
+    .nav-pill {
+      display: flex; align-items: center; gap: 4px;
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 5px; border-radius: 999px;
+    }
+    .nav-pill a {
+      padding: 7px 15px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 500; color: var(--muted); white-space: nowrap;
+    }
+    .nav-pill a.active, .nav-pill a:hover { background: var(--pill-bg); color: var(--pill-ink); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .theme-btn {
+      width: 38px; height: 38px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .cv-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--pill-bg); color: var(--pill-ink);
+      font-size: 0.86rem; font-weight: 600; white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: calc(100vh - 72px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .gl-canvas {
+      position: absolute; inset: 0;
+      width: 100% !important; height: 100% !important;
+      display: block; z-index: 0;
+    }
+    .hero-overlay {
+      position: relative; z-index: 2;
+      margin: auto; text-align: center; padding: 84px 24px;
+    }
+    .hero-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(3rem, 7.5vw, 5.4rem);
+      font-weight: 600; letter-spacing: -0.02em; line-height: 1.03;
+      text-shadow: 0 2px 24px color-mix(in srgb, var(--bg) 80%, transparent);
+    }
+    .hero-sub { font-size: clamp(1.05rem, 2vw, 1.35rem); color: var(--muted); margin: 12px 0 26px; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 0.92rem; font-weight: 500;
+    }
+    .hero-footer {
+      position: relative; z-index: 2; width: 100%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 20px 24px; font-size: 0.86rem; color: var(--muted);
+    }
+    .loc-time, .socials { display: flex; align-items: center; gap: 10px; }
+
+    /* Sections */
+    .section { padding: 88px 0; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+      letter-spacing: 0.16em; color: var(--muted); display: block; margin-bottom: 8px;
+    }
+    .sec-head { margin-bottom: 40px; }
+    .sec-head h2, .about-copy h2, .contact-center h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.2rem); font-weight: 600; line-height: 1.08;
+    }
+
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; align-items: center; }
+    .portrait-frame {
+      position: relative; aspect-ratio: 4 / 5; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--line); overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+    .portrait-fallback { font-family: 'JetBrains Mono', monospace; color: var(--muted); }
+    .about-copy .lead { font-size: 1.2rem; font-weight: 500; margin: 16px 0 12px; }
+    .about-copy p { color: var(--muted); margin-bottom: 12px; }
+    .about-copy strong { color: var(--ink); }
+
+    .project-stack { display: grid; gap: 48px; }
+    .project-row { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 34px; align-items: center; }
+    .project-media { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+    .project-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .project-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+    .project-info h3 { font-family: 'Fraunces', Georgia, serif; font-size: 1.9rem; margin-bottom: 10px; }
+    .project-info p { color: var(--muted); margin-bottom: 16px; }
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tech-pills span { font-size: 0.8rem; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+    .project-links a { font-weight: 600; font-size: 0.92rem; text-decoration: underline; text-underline-offset: 4px; }
+
+    .exp-list { border-top: 1px solid var(--line); }
+    .exp-row { display: grid; grid-template-columns: 140px 1.1fr 1.3fr; gap: 22px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .exp-when { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--muted); }
+    .exp-org, .exp-desc { color: var(--muted); font-size: 0.94rem; }
+
+    .contact-center { text-align: center; max-width: 720px; }
+    .contact-center .lead { color: var(--muted); margin: 14px 0 26px; }
+    .contact-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .pill-contact, .copy-btn {
+      padding: 11px 18px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 0.9rem; cursor: pointer; color: var(--ink);
+    }
+    .footer { padding: 24px 0; display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .nav-pill { display: none; }
+      .about-grid, .project-row, .exp-row { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#home" class="brand" aria-label="Vansh Chauhan Home">
-        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <a href="#home" class="brand">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
           <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.6" />
           <path d="M8.5 9.5L14 19.5L19.5 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -30,212 +195,145 @@
       </nav>
 
       <div class="topbar-actions">
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">
-          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
         </button>
-        <a href="https://drive.google.com/file/d/1dH2VsTxeDT9prURmHHXBgVB2rP9DPA9z/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cv-btn">
-          Download CV
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-        </a>
+        <a href="https://drive.google.com/file/d/1dH2VsTxeDT9prURmHHXBgVB2rP9DPA9z/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cv-btn">Download CV ↓</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero with WebGL + GLSL Glass Discs -->
   <section id="home" class="hero">
     <canvas id="glCanvas" class="gl-canvas" aria-hidden="true"></canvas>
-
     <div class="hero-overlay container">
       <h1 class="hero-name">Vansh Chauhan</h1>
       <p class="hero-sub">Data Analyst & BCA Graduate</p>
       <a href="#projects" class="hero-cta">View projects ↓</a>
     </div>
-
     <div class="hero-footer container">
       <div class="loc-time">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
-        <span>Mumbai, IN</span>
-        <span class="sep">·</span>
+        <span>📍 Mumbai, IN</span>
+        <span>·</span>
         <span id="liveClock">IST</span>
       </div>
       <div class="socials">
-        <a href="https://github.com/CodeVansh-22" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/vanshchauhan22" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn ↗</a>
-        <a href="mailto:vanshchauhand@gmail.com" aria-label="Email">Email ↗</a>
+        <a href="https://github.com/CodeVansh-22" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/vanshchauhan22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:vanshchauhand@gmail.com">Email ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- 01 / ABOUT -->
   <section id="about" class="section">
     <div class="container about-grid">
       <div class="portrait-frame">
-        <!-- Replace with your WebP portrait -->
         <picture>
           <source srcset="assets/vansh-portrait.webp" type="image/webp" />
           <img src="assets/vansh-portrait.webp" alt="Vansh Sunil Chauhan" loading="lazy" onerror="this.style.display='none'" />
         </picture>
         <div class="portrait-fallback">VC · 2026</div>
       </div>
-
       <div class="about-copy">
         <span class="sec-kicker">01 / ABOUT</span>
         <h2>About me</h2>
-        <p class="lead">
-          I’m Vansh Sunil Chauhan, a 2026 BCA graduate and aspiring Data Analyst based in Mumbai.
-        </p>
-        <p>
-          I turn raw spreadsheets and operational records into clear KPI dashboards using Excel (Power Query, Power Pivot, DAX), Power BI, SQL, and Python notebooks. During my internships, I also worked on database structure and AI-enabled web workflows.
-        </p>
-        <p>
-          In our TY group project, <strong>ActiveLife</strong>, my core ownership was managing the authentication system and integrating GenAI APIs for personalized fitness guidance.
-        </p>
+        <p class="lead">I’m Vansh Sunil Chauhan, a 2026 BCA graduate and aspiring Data Analyst based in Mumbai.</p>
+        <p>I clean raw spreadsheets and build KPI dashboards using Excel (Power Query, Power Pivot, DAX), Power BI, SQL, and Python notebooks.</p>
+        <p>In our TY group project, <strong>ActiveLife</strong>, my role was managing the authentication system and integrating GenAI APIs.</p>
       </div>
     </div>
   </section>
 
-  <!-- 02 / PROJECTS -->
   <section id="projects" class="section section-alt">
     <div class="container">
       <div class="sec-head">
         <span class="sec-kicker">02 / PROJECTS</span>
         <h2>Selected work</h2>
       </div>
-
       <div class="project-stack">
-        <!-- Project 1: Cafe Sales Dashboard -->
         <article class="project-row">
           <div class="project-media">
             <picture>
               <source srcset="assets/cafe-dashboard.webp" type="image/webp" />
-              <img src="image_0a017c.jpg" alt="Cafe Sales Performance Dashboard in Excel" loading="lazy" />
+              <img src="image_0a017c.jpg" alt="Cafe Sales Performance Dashboard" loading="lazy" />
             </picture>
           </div>
           <div class="project-info">
             <div class="project-meta">ANALYTICS · EXCEL & POWER QUERY</div>
             <h3>Cafe Sales Performance Dashboard</h3>
-            <p>
-              Cleaned 10,000 cafe transactions, resolved missing values and sales mismatches, and built interactive slicers for revenue, payment mix, and in-store vs. takeaway performance.
-            </p>
-            <div class="tech-pills">
-              <span>Excel</span><span>Power Query</span><span>Pivot Tables</span><span>KPIs</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/CodeVansh-22/Cafe_Sales_Dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
+            <p>Cleaned 10,000 cafe transactions, fixed missing values and sales mismatches, and built dynamic slicers.</p>
+            <div class="tech-pills"><span>Excel</span><span>Power Query</span><span>Pivot Tables</span></div>
+            <div class="project-links"><a href="https://github.com/CodeVansh-22/Cafe_Sales_Dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
           </div>
         </article>
 
-        <!-- Project 2: Bank Loan Portfolio -->
         <article class="project-row">
           <div class="project-media">
             <picture>
               <source srcset="assets/bank-loan-dashboard.webp" type="image/webp" />
-              <img src="image_09fe33.png" alt="Bank Loan Portfolio and Risk Analysis Dashboard" loading="lazy" />
+              <img src="image_09fe33.png" alt="Bank Loan Portfolio & Risk Analysis" loading="lazy" />
             </picture>
           </div>
           <div class="project-info">
             <div class="project-meta">RISK ANALYTICS · BI & DAX</div>
             <h3>Bank Loan Portfolio & Risk Analysis</h3>
-            <p>
-              Analyzed funded volume, net recovery, DTI risk bands, and credit-grade default rates across loan terms to highlight verification paradoxes and borrower stress.
-            </p>
-            <div class="tech-pills">
-              <span>Power BI</span><span>DAX</span><span>SQL</span><span>Risk Modeling</span>
-            </div>
+            <p>Analyzed funded amount, net recovery, DTI risk bands, and credit-grade default rates across loan terms.</p>
+            <div class="tech-pills"><span>Power BI</span><span>DAX</span><span>SQL</span></div>
           </div>
         </article>
 
-        <!-- Project 3: ActiveLife (TY Group Project) -->
         <article class="project-row">
           <div class="project-media">
             <picture>
               <source srcset="assets/activelife-hero.webp" type="image/webp" />
-              <img src="image_09fd40.jpg" alt="ActiveLife AI fitness web application" loading="lazy" />
+              <img src="image_09fd40.jpg" alt="ActiveLife TY Group Project" loading="lazy" />
             </picture>
           </div>
           <div class="project-info">
             <div class="project-meta">TY GROUP PROJECT · FULL-STACK & GENAI</div>
             <h3>ActiveLife</h3>
-            <p>
-              College TY group project for smart fitness and gym facility management. <strong>My role:</strong> managed the authentication system and integrated GenAI tool APIs for workout and wellness workflows.
-            </p>
-            <div class="tech-pills">
-              <span>Auth System</span><span>GenAI APIs</span><span>React</span><span>Flask</span>
-            </div>
-            <div class="project-links">
-              <a href="https://activelife-mu.vercel.app/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
-            </div>
+            <p>College TY group project. <strong>My role:</strong> managed the authentication system and integrated GenAI tool APIs.</p>
+            <div class="tech-pills"><span>Auth System</span><span>GenAI APIs</span><span>React</span><span>Flask</span></div>
+            <div class="project-links"><a href="https://activelife-mu.vercel.app/" target="_blank" rel="noopener noreferrer">Live App ↗</a></div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 03 / EXPERIENCE -->
   <section id="experience" class="section">
     <div class="container">
       <div class="sec-head">
         <span class="sec-kicker">03 / EXPERIENCE</span>
         <h2>Experience</h2>
       </div>
-
       <div class="exp-list">
         <div class="exp-row">
           <div class="exp-when">INTERNSHIP</div>
-          <div>
-            <h3>Backend Lead Intern</h3>
-            <p class="exp-org">Humble Walking</p>
-          </div>
-          <p class="exp-desc">
-            Created and organized database structures, maintained application records, and supported reliable data storage workflows.
-          </p>
+          <div><h3>Backend Lead Intern</h3><p class="exp-org">Humble Walking</p></div>
+          <p class="exp-desc">Created and organized database structures and maintained application records.</p>
         </div>
-
         <div class="exp-row">
           <div class="exp-when">INTERNSHIP</div>
-          <div>
-            <h3>AI Web Development Intern</h3>
-            <p class="exp-org">InAmigos Foundation</p>
-          </div>
-          <p class="exp-desc">
-            Proposed layout and responsiveness improvements while integrating practical AI-assisted web features.
-          </p>
+          <div><h3>AI Web Development Intern</h3><p class="exp-org">InAmigos Foundation</p></div>
+          <p class="exp-desc">Proposed layout/responsiveness improvements and AI-enabled web workflows.</p>
         </div>
-
         <div class="exp-row">
           <div class="exp-when">2026 · BCA</div>
-          <div>
-            <h3>Thakur Shyamnarayan Degree College (YCMOU)</h3>
-            <p class="exp-org">7.02 CGPA · 12th: 67.67% · 10th: 66.40%</p>
-          </div>
-          <p class="exp-desc">
-            Completed TY group project (ActiveLife) owning authentication and GenAI API integration alongside analytics coursework.
-          </p>
+          <div><h3>Thakur Shyamnarayan Degree College (YCMOU)</h3><p class="exp-org">7.02 CGPA · 12th: 67.67% · 10th: 66.40%</p></div>
+          <p class="exp-desc">Completed TY group project (ActiveLife) owning authentication and GenAI API integration.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04 / CONTACT -->
-  <section id="contact" class="section section-alt contact-section">
+  <section id="contact" class="section section-alt">
     <div class="container contact-center">
       <span class="sec-kicker">04 / CONTACT</span>
       <h2>Let’s talk</h2>
-      <p class="lead">Have an internship, analyst role, or project in mind? Reach out directly.</p>
-
+      <p class="lead">Open to Data Analyst internships and entry-level roles in Mumbai.</p>
       <div class="contact-pills">
         <a href="mailto:vanshchauhand@gmail.com" class="pill-contact">✉ vanshchauhand@gmail.com</a>
-        <button type="button" class="copy-btn" id="copyEmail" aria-label="Copy email address">Copy</button>
+        <button type="button" class="copy-btn" id="copyEmail">Copy</button>
         <a href="https://www.linkedin.com/in/vanshchauhan22" target="_blank" rel="noopener noreferrer" class="pill-contact">LinkedIn ↗</a>
         <a href="https://github.com/CodeVansh-22" target="_blank" rel="noopener noreferrer" class="pill-contact">GitHub ↗</a>
       </div>
@@ -247,6 +345,110 @@
     <span>HTML5 · CSS3 · WebGL/GLSL · LocalStorage</span>
   </footer>
 
-  <script src="app.js"></script>
+  <script>
+    const KEY = 'vc-portfolio-theme';
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+
+    const drawIcon = (t) => {
+      icon.innerHTML = t === 'dark'
+        ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    };
+
+    const saved = localStorage.getItem(KEY) || 'dark';
+    root.setAttribute('data-theme', saved);
+    drawIcon(saved);
+
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem(KEY, next);
+      drawIcon(next);
+    });
+
+    const clock = document.getElementById('liveClock');
+    const tick = () => {
+      clock.textContent = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      }) + ' IST';
+    };
+    tick();
+    setInterval(tick, 1000);
+
+    const copyBtn = document.getElementById('copyEmail');
+    copyBtn.addEventListener('click', async () => {
+      await navigator.clipboard?.writeText('vanshchauhand@gmail.com');
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+    });
+
+    const canvas = document.getElementById('glCanvas');
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
+
+    const resizeCanvas = () => {
+      const hero = canvas.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, hero.clientWidth * dpr);
+      canvas.height = Math.max(1, hero.clientHeight * dpr);
+      if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let mouse = [0.5, 0.5];
+    window.addEventListener('pointermove', (e) => {
+      mouse = [e.clientX / window.innerWidth, 1.0 - e.clientY / window.innerHeight];
+    }, { passive: true });
+
+    if (gl) {
+      const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.0,1.0); }`;
+      const fs = `
+        precision highp float;
+        uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uDark;
+        void main(){
+          vec2 uv = (gl_FragCoord.xy - 0.5*uRes) / min(uRes.x, uRes.y);
+          vec2 m = (uMouse - 0.5) * 0.25;
+          vec3 col = mix(vec3(0.96,0.95,0.93), vec3(0.043,0.043,0.055), uDark);
+          for(int i=0;i<7;i++){
+            float fi = float(i) - 3.0;
+            vec2 c = vec2(fi*0.33, sin(uTime*0.7+fi)*0.07) + m*(0.4+0.1*abs(fi));
+            float r = length((uv - c) * vec2(1.12, 0.92));
+            float disc = smoothstep(0.18, 0.15, r);
+            float rim = smoothstep(0.025, 0.0, abs(r - 0.165));
+            vec3 irid = 0.5 + 0.5*cos(uTime*0.8 + fi*1.3 + uv.xyx*4.0 + vec3(0.0,2.0,4.0));
+            vec3 tint = mix(irid, vec3(0.96,0.77,0.09), uDark*0.55);
+            col = mix(col, tint, disc*0.22) + tint*rim*0.42;
+          }
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+      const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+      const p = gl.createProgram();
+      gl.attachShader(p, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(p); gl.useProgram(p);
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(p, 'p');
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uRes = gl.getUniformLocation(p, 'uRes');
+      const uTime = gl.getUniformLocation(p, 'uTime');
+      const uMouse = gl.getUniformLocation(p, 'uMouse');
+      const uDark = gl.getUniformLocation(p, 'uDark');
+      const t0 = performance.now();
+      const loop = (now) => {
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, (now - t0) * 0.001);
+        gl.uniform2f(uMouse, mouse[0], mouse[1]);
+        gl.uniform1f(uDark, root.getAttribute('data-theme') === 'dark' ? 1.0 : 0.0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  </script>
 </body>
 </html>
