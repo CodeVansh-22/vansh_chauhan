@@ -1,158 +1,90 @@
-const STORAGE_KEY = 'vc-portfolio-theme';
-const root = document.documentElement;
-const themeToggle = document.getElementById('themeToggle');
-const themeIcon = document.getElementById('themeIcon');
+// ===== ADD YOUR DETAILS HERE =====
+const ME={email:'',phone:'',linkedin:'',github:'https://github.com/CodeVansh-22',cv:''}; // cv:'resume.pdf'
+const ANALYTICS=[1,2,3,4].map(n=>({title:'Analytics Project '+n,desc:'[Add: problem, dataset aur result]',tools:'[Add: tools]'}));
 
-function setThemeIcon(theme) {
-  themeIcon.innerHTML = theme === 'dark'
-    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
-    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+const $=s=>document.querySelector(s), root=document.documentElement;
+$('#agrid').innerHTML=ANALYTICS.map((p,i)=>`<article class="card"><p class="tag">0${i+1}</p><h4>${p.title}</h4><p class="mute">${p.desc}</p><p class="tag">${p.tools}</p></article>`).join('');
+const links=[['GitHub',ME.github,ME.github],['LinkedIn',ME.linkedin,ME.linkedin],['Email',ME.email,'mailto:'+ME.email],['Phone',ME.phone,'tel:'+ME.phone.replace(/\s/g,'')]];
+$('#links').innerHTML=links.map(([n,v,h])=>v?`<a class="btn" href="${h}" target="_blank" rel="noopener">${n==='Email'||n==='Phone'?v:n+' ↗'}</a>`:`<span class="btn">[Add ${n}]</span>`).join('');
+$('#social').innerHTML=links.filter(l=>l[1]).map(([n,v,h])=>`<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('');
+if(ME.cv){$('#cv').href=ME.cv;$('#cv').hidden=false}
+
+const sun='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>';
+const moon='<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
+const icon=()=>$('#theme').innerHTML=root.dataset.theme==='dark'?sun:moon;
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}icon()};icon();
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+$('#nav').onclick=()=>$('#nav').classList.remove('open');
+addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>40),{passive:true});
+const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});tick();setInterval(tick,15000);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+document.querySelectorAll('section').forEach(s=>spy.observe(s));
+
+// ===== WebGL glass discs =====
+(()=>{
+const c=$('#gl'),gl=c.getContext('webgl',{premultipliedAlpha:true,antialias:true});
+if(!gl)return;
+const VS=`attribute vec3 p,n;uniform mat4 M,P;varying vec3 N,W,L;
+void main(){vec4 w=M*vec4(p,1.);W=w.xyz;N=mat3(M)*n;L=p;gl_Position=P*w;}`;
+const FS=`precision mediump float;varying vec3 N,W,L;uniform float dark,t,id;
+vec3 env(vec3 r){
+ vec3 base=mix(mix(vec3(.55,.5,.75),vec3(1.),r.y*.5+.5),mix(vec3(.03,.02,.08),vec3(.2,.14,.4),r.y*.5+.5),dark);
+ base+=vec3(.9,.35,.85)*pow(max(dot(r,normalize(vec3(-.8,.2,.5))),0.),5.);
+ base+=vec3(.2,.6,1.)*pow(max(dot(r,normalize(vec3(.8,-.3,.4))),0.),5.);
+ base+=vec3(1.)*pow(max(sin(r.x*7.+r.y*4.+id),0.),24.)*.7;
+ return base;}
+void main(){
+ vec3 n=normalize(N),v=normalize(vec3(0.,0.,9.)-W);
+ if(dot(n,v)<0.)n=-n;
+ float f=pow(1.-max(dot(n,v),0.),2.);
+ vec3 film=.5+.5*cos(6.283*(f*1.3+length(L.xy)*.45+id*.13+t*.03)+vec3(0.,2.1,4.2));
+ vec3 col=mix(vec3(.32,.16,.62),env(reflect(-v,n)),.35+.65*f);
+ col=mix(col,film,.3);
+ float ring=smoothstep(.04,0.,abs(length(L.xy)-.86));
+ col+=ring*.35+pow(max(dot(n,normalize(v+vec3(-.4,.7,.6))),0.),60.);
+ float a=clamp(.52+f*.45+ring*.2,0.,.95);
+ gl_FragColor=vec4(col*a,a);}`;
+const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+// disc = rotated profile (rounded edge)
+const prof=[[0,.14,0,1],[.9,.14,0,1]];
+for(let i=0;i<=10;i++){const a=Math.PI/2-i*Math.PI/10;prof.push([.9+.1*Math.cos(a),.14*Math.sin(a),Math.cos(a),Math.sin(a)])}
+prof.push([.9,-.14,0,-1],[0,-.14,0,-1]);
+const d=[],S=72;
+const vert=(k,s)=>{const a=s/S*6.2832,[r,z,nr,nz]=prof[k];d.push(r*Math.cos(a),r*Math.sin(a),z,nr*Math.cos(a),nr*Math.sin(a),nz)};
+for(let k=0;k<prof.length-1;k++)for(let s=0;s<S;s++){vert(k,s);vert(k+1,s);vert(k+1,s+1);vert(k,s);vert(k+1,s+1);vert(k,s+1)}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);
+['p','n'].forEach((name,i)=>{const l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,i*12)});
+const U=n=>gl.getUniformLocation(pr,n),uM=U('M'),uP=U('P'),uD=U('dark'),uT=U('t'),uI=U('id');
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.CULL_FACE);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,visible=true;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(c);
+function draw(ms){
+ requestAnimationFrame(draw);if(!visible)return;
+ const t=still?0:ms/1000,dpr=Math.min(devicePixelRatio,2),w=c.clientWidth*dpr|0,h=c.clientHeight*dpr|0;
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+ const asp=w/h,F=1/Math.tan(.35);
+ gl.uniformMatrix4fv(uP,false,[F/asp,0,0,0, 0,F,0,0, 0,0,-1.02,-1, 0,0,-.2,0]);
+ gl.uniform1f(uD,root.dataset.theme==='dark'?1:0);gl.uniform1f(uT,t);
+ const half=Math.max(asp,.75)*3.3,list=[];
+ for(let i=0;i<11;i++){
+  const u=((i/11+t*.015)%1)*2-1;
+  list.push({i,x:u*half*1.25,y:-1.7+u*u*2.1+Math.sin(t*.8+i)*.07,z:u*u*1.6-1,ry:(1-Math.abs(u))*1.25*(u<0?1:1)+.25+mx*.4,rz:-u*.45,s:.82+u*u*.3});
+ }
+ list.sort((a,b)=>a.z-b.z);
+ for(const o of list){
+  const a=Math.cos(o.ry),b=Math.sin(o.ry),C=Math.cos(o.rz),Sn=Math.sin(o.rz),s=o.s;
+  gl.uniformMatrix4fv(uM,false,[C*a*s,Sn*a*s,-b*s,0, -Sn*s,C*s,0,0, C*b*s,Sn*b*s,a*s,0, o.x,o.y,o.z-0,1]);
+  gl.uniform1f(uI,o.i);
+  // view: translate z by -9
+  gl.uniformMatrix4fv(uP,false,[F/asp,0,0,0, 0,F,0,0, 0,0,-1.02,-1, 0,0,9*1.02-.2,9]);
+  gl.cullFace(gl.FRONT);gl.drawArrays(gl.TRIANGLES,0,d.length/6);
+  gl.cullFace(gl.BACK);gl.drawArrays(gl.TRIANGLES,0,d.length/6);
+ }
 }
-
-const savedTheme = localStorage.getItem(STORAGE_KEY) || 'light';
-root.setAttribute('data-theme', savedTheme);
-setThemeIcon(savedTheme);
-
-themeToggle.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  localStorage.setItem(STORAGE_KEY, next);
-  setThemeIcon(next);
-});
-
-const clockEl = document.getElementById('liveClock');
-const renderClock = () => {
-  const t = new Date().toLocaleTimeString('en-US', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: true
-  });
-  clockEl.textContent = `${t} IST`;
-};
-renderClock();
-setInterval(renderClock, 1000);
-
-const copyBtn = document.getElementById('copyEmail');
-copyBtn?.addEventListener('click', async () => {
-  await navigator.clipboard?.writeText('vanshchauhand@gmail.com');
-  copyBtn.textContent = 'Copied';
-  setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
-});
-
-const navLinks = document.querySelectorAll('.nav-pill a');
-const sections = [...navLinks].map((a) => document.querySelector(a.getAttribute('href')));
-window.addEventListener('scroll', () => {
-  const pos = window.scrollY + 140;
-  sections.forEach((sec, idx) => {
-    if (!sec) return;
-    const active = pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight;
-    navLinks[idx].classList.toggle('active', active);
-  });
-}, { passive: true });
-
-const canvas = document.getElementById('glCanvas');
-const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
-
-const resizeCanvas = () => {
-  const hero = canvas.parentElement;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.max(1, hero.clientWidth * dpr);
-  canvas.height = Math.max(1, hero.clientHeight * dpr);
-  if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
-};
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
-let mouse = [0.5, 0.5];
-window.addEventListener('pointermove', (e) => {
-  mouse = [e.clientX / window.innerWidth, 1.0 - e.clientY / window.innerHeight];
-}, { passive: true });
-
-if (gl) {
-  const vertSrc = `
-    attribute vec2 aPos;
-    void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
-  `;
-
-  const fragSrc = `
-    precision highp float;
-    uniform vec2 uRes;
-    uniform float uTime;
-    uniform vec2 uMouse;
-    uniform float uDark;
-
-    float ringSDF(vec2 p, vec2 c, float r, float thick) {
-      float d = abs(length(p - c) - r);
-      return smoothstep(thick, 0.0, d);
-    }
-
-    void main() {
-      vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
-      vec2 m = (uMouse - 0.5) * 0.25;
-
-      vec3 baseLight = vec3(0.96, 0.96, 0.95);
-      vec3 baseDark  = vec3(0.043, 0.043, 0.055);
-      vec3 col = mix(baseLight, baseDark, uDark);
-
-      for (int i = 0; i < 7; i++) {
-        float fi = float(i) - 3.0;
-        vec2 center = vec2(fi * 0.34, sin(uTime * 0.7 + fi) * 0.07) + m * (0.4 + 0.1 * abs(fi));
-        vec2 p = uv - center;
-        float angle = uTime * 0.25 + fi * 0.9;
-        mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
-        p = rot * p;
-
-        float r = length(p * vec2(1.18, 0.92));
-        float disc = smoothstep(0.18, 0.15, r);
-        float rim  = ringSDF(p * vec2(1.18, 0.92), vec2(0.0), 0.165, 0.022);
-        vec3 irid = 0.5 + 0.5 * cos(uTime * 0.8 + fi * 1.4 + uv.xyx * 5.0 + vec3(0.0, 2.0, 4.0));
-        vec3 glass = mix(irid, vec3(0.96, 0.77, 0.09), uDark * 0.55);
-
-        col = mix(col, glass, disc * 0.24);
-        col += glass * rim * 0.42;
-      }
-
-      gl_FragColor = vec4(col, 1.0);
-    }
-  `;
-
-  const compile = (type, src) => {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    return sh;
-  };
-
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
-
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
-
-  const aPos = gl.getAttribLocation(prog, 'aPos');
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-  const uRes = gl.getUniformLocation(prog, 'uRes');
-  const uTime = gl.getUniformLocation(prog, 'uTime');
-  const uMouse = gl.getUniformLocation(prog, 'uMouse');
-  const uDark = gl.getUniformLocation(prog, 'uDark');
-
-  const start = performance.now();
-  const loop = (now) => {
-    const isDark = root.getAttribute('data-theme') === 'dark' ? 1.0 : 0.0;
-    gl.uniform2f(uRes, canvas.width, canvas.height);
-    gl.uniform1f(uTime, (now - start) * 0.001);
-    gl.uniform2f(uMouse, mouse[0], mouse[1]);
-    gl.uniform1f(uDark, isDark);
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-}
+requestAnimationFrame(draw);
+})();
