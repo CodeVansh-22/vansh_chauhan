@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vansh Sunil Chauhan | Data Analyst & BCA Graduate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand" aria-label="Vansh Chauhan Home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="M8.5 9.5L14 19.5L19.5 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>vc<em class="dot">.</em></span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="h  " target="_blank" rel="noopener noreferrer" class="cv-btn">
+          Download CV
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero with WebGL + GLSL Glass Discs -->
+  <section id="home" class="hero">
+    <canvas id="glCanvas" class="gl-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-overlay container">
+      <h1 class="hero-name">Vansh Chauhan</h1>
+      <p class="hero-sub">Data Analyst & BCA Graduate</p>
+      <a href="#projects" class="hero-cta">View projects ↓</a>
+    </div>
+
+    <div class="hero-footer container">
+      <div class="loc-time">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <span>Mumbai, IN</span>
+        <span class="sep">·</span>
+        <span id="liveClock">IST</span>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/CodeVansh-22" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/vanshchauhan22" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn ↗</a>
+        <a href="mailto:vanshchauhand@gmail.com" aria-label="Email">Email ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / ABOUT -->
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div class="portrait-frame">
+        <!-- Replace with your WebP portrait -->
+        <picture>
+          <source srcset="assets/vansh-portrait.webp" type="image/webp" />
+          <img src="assets/vansh-portrait.webp" alt="Vansh Sunil Chauhan" loading="lazy" onerror="this.style.display='none'" />
+        </picture>
+        <div class="portrait-fallback">VC · 2026</div>
+      </div>
+
+      <div class="about-copy">
+        <span class="sec-kicker">01 / ABOUT</span>
+        <h2>About me</h2>
+        <p class="lead">
+          I’m Vansh Sunil Chauhan, a 2026 BCA graduate and aspiring Data Analyst based in Mumbai.
+        </p>
+        <p>
+          I turn raw spreadsheets and operational records into clear KPI dashboards using Excel (Power Query, Power Pivot, DAX), Power BI, SQL, and Python notebooks. During my internships, I also worked on database structure and AI-enabled web workflows.
+        </p>
+        <p>
+          In our TY group project, <strong>ActiveLife</strong>, my core ownership was managing the authentication system and integrating GenAI APIs for personalized fitness guidance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / PROJECTS -->
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">02 / PROJECTS</span>
+        <h2>Selected work</h2>
+      </div>
+
+      <div class="project-stack">
+        <!-- Project 1: Cafe Sales Dashboard -->
+        <article class="project-row">
+          <div class="project-media">
+            <picture>
+              <source srcset="assets/cafe-dashboard.webp" type="image/webp" />
+              <img src="image_0a017c.jpg" alt="Cafe Sales Performance Dashboard in Excel" loading="lazy" />
+            </picture>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">ANALYTICS · EXCEL & POWER QUERY</div>
+            <h3>Cafe Sales Performance Dashboard</h3>
+            <p>
+              Cleaned 10,000 cafe transactions, resolved missing values and sales mismatches, and built interactive slicers for revenue, payment mix, and in-store vs. takeaway performance.
+            </p>
+            <div class="tech-pills">
+              <span>Excel</span><span>Power Query</span><span>Pivot Tables</span><span>KPIs</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/CodeVansh-22/Cafe_Sales_Dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Bank Loan Portfolio -->
+        <article class="project-row">
+          <div class="project-media">
+            <picture>
+              <source srcset="assets/bank-loan-dashboard.webp" type="image/webp" />
+              <img src="image_09fe33.png" alt="Bank Loan Portfolio and Risk Analysis Dashboard" loading="lazy" />
+            </picture>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">RISK ANALYTICS · BI & DAX</div>
+            <h3>Bank Loan Portfolio & Risk Analysis</h3>
+            <p>
+              Analyzed funded volume, net recovery, DTI risk bands, and credit-grade default rates across loan terms to highlight verification paradoxes and borrower stress.
+            </p>
+            <div class="tech-pills">
+              <span>Power BI</span><span>DAX</span><span>SQL</span><span>Risk Modeling</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: ActiveLife (TY Group Project) -->
+        <article class="project-row">
+          <div class="project-media">
+            <picture>
+              <source srcset="assets/activelife-hero.webp" type="image/webp" />
+              <img src="image_09fd40.jpg" alt="ActiveLife AI fitness web application" loading="lazy" />
+            </picture>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">TY GROUP PROJECT · FULL-STACK & GENAI</div>
+            <h3>ActiveLife</h3>
+            <p>
+              College TY group project for smart fitness and gym facility management. <strong>My role:</strong> managed the authentication system and integrated GenAI tool APIs for workout and wellness workflows.
+            </p>
+            <div class="tech-pills">
+              <span>Auth System</span><span>GenAI APIs</span><span>React</span><span>Flask</span>
+            </div>
+            <div class="project-links">
+              <a href="https://activelife-mu.vercel.app/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">03 / EXPERIENCE</span>
+        <h2>Experience</h2>
+      </div>
+
+      <div class="exp-list">
+        <div class="exp-row">
+          <div class="exp-when">INTERNSHIP</div>
+          <div>
+            <h3>Backend Lead Intern</h3>
+            <p class="exp-org">Humble Walking</p>
+          </div>
+          <p class="exp-desc">
+            Created and organized database structures, maintained application records, and supported reliable data storage workflows.
+          </p>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-when">INTERNSHIP</div>
+          <div>
+            <h3>AI Web Development Intern</h3>
+            <p class="exp-org">InAmigos Foundation</p>
+          </div>
+          <p class="exp-desc">
+            Proposed layout and responsiveness improvements while integrating practical AI-assisted web features.
+          </p>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-when">2026 · BCA</div>
+          <div>
+            <h3>Thakur Shyamnarayan Degree College (YCMOU)</h3>
+            <p class="exp-org">7.02 CGPA · 12th: 67.67% · 10th: 66.40%</p>
+          </div>
+          <p class="exp-desc">
+            Completed TY group project (ActiveLife) owning authentication and GenAI API integration alongside analytics coursework.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / CONTACT -->
+  <section id="contact" class="section section-alt contact-section">
+    <div class="container contact-center">
+      <span class="sec-kicker">04 / CONTACT</span>
+      <h2>Let’s talk</h2>
+      <p class="lead">Have an internship, analyst role, or project in mind? Reach out directly.</p>
+
+      <div class="contact-pills">
+        <a href="mailto:vanshchauhand@gmail.com" class="pill-contact">✉ vanshchauhand@gmail.com</a>
+        <button type="button" class="copy-btn" id="copyEmail" aria-label="Copy email address">Copy</button>
+        <a href="https://www.linkedin.com/in/vanshchauhan22" target="_blank" rel="noopener noreferrer" class="pill-contact">LinkedIn ↗</a>
+        <a href="https://github.com/CodeVansh-22" target="_blank" rel="noopener noreferrer" class="pill-contact">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer container">
+    <span>© 2026 Vansh Sunil Chauhan</span>
+    <span>HTML5 · CSS3 · WebGL/GLSL · LocalStorage</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
