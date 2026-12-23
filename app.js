@@ -1,4 +1,3 @@
-// Theme persistence via localStorage
 const STORAGE_KEY = 'vc-portfolio-theme';
 const root = document.documentElement;
 const themeToggle = document.getElementById('themeToggle');
@@ -21,7 +20,6 @@ themeToggle.addEventListener('click', () => {
   setThemeIcon(next);
 });
 
-// Mumbai IST live clock
 const clockEl = document.getElementById('liveClock');
 const renderClock = () => {
   const t = new Date().toLocaleTimeString('en-US', {
@@ -36,7 +34,6 @@ const renderClock = () => {
 renderClock();
 setInterval(renderClock, 1000);
 
-// Copy email
 const copyBtn = document.getElementById('copyEmail');
 copyBtn?.addEventListener('click', async () => {
   await navigator.clipboard?.writeText('vanshchauhand@gmail.com');
@@ -44,7 +41,6 @@ copyBtn?.addEventListener('click', async () => {
   setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
 });
 
-// Active pill nav link on scroll
 const navLinks = document.querySelectorAll('.nav-pill a');
 const sections = [...navLinks].map((a) => document.querySelector(a.getAttribute('href')));
 window.addEventListener('scroll', () => {
@@ -56,9 +52,23 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-// WebGL + GLSL Iridescent Glass Discs Shader
 const canvas = document.getElementById('glCanvas');
 const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
+
+const resizeCanvas = () => {
+  const hero = canvas.parentElement;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, hero.clientWidth * dpr);
+  canvas.height = Math.max(1, hero.clientHeight * dpr);
+  if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+};
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+let mouse = [0.5, 0.5];
+window.addEventListener('pointermove', (e) => {
+  mouse = [e.clientX / window.innerWidth, 1.0 - e.clientY / window.innerHeight];
+}, { passive: true });
 
 if (gl) {
   const vertSrc = `
@@ -83,10 +93,9 @@ if (gl) {
       vec2 m = (uMouse - 0.5) * 0.25;
 
       vec3 baseLight = vec3(0.96, 0.96, 0.95);
-      vec3 baseDark  = vec3(0.04, 0.04, 0.06);
+      vec3 baseDark  = vec3(0.043, 0.043, 0.055);
       vec3 col = mix(baseLight, baseDark, uDark);
 
-      float acc = 0.0;
       for (int i = 0; i < 7; i++) {
         float fi = float(i) - 3.0;
         vec2 center = vec2(fi * 0.34, sin(uTime * 0.7 + fi) * 0.07) + m * (0.4 + 0.1 * abs(fi));
@@ -95,14 +104,14 @@ if (gl) {
         mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
         p = rot * p;
 
-        float disc = smoothstep(0.18, 0.15, length(p * vec2(1.18, 0.92)));
+        float r = length(p * vec2(1.18, 0.92));
+        float disc = smoothstep(0.18, 0.15, r);
         float rim  = ringSDF(p * vec2(1.18, 0.92), vec2(0.0), 0.165, 0.022);
         vec3 irid = 0.5 + 0.5 * cos(uTime * 0.8 + fi * 1.4 + uv.xyx * 5.0 + vec3(0.0, 2.0, 4.0));
         vec3 glass = mix(irid, vec3(0.96, 0.77, 0.09), uDark * 0.55);
 
         col = mix(col, glass, disc * 0.24);
         col += glass * rim * 0.42;
-        acc += rim;
       }
 
       gl_FragColor = vec4(col, 1.0);
@@ -134,20 +143,6 @@ if (gl) {
   const uTime = gl.getUniformLocation(prog, 'uTime');
   const uMouse = gl.getUniformLocation(prog, 'uMouse');
   const uDark = gl.getUniformLocation(prog, 'uDark');
-
-  let mouse = [0.5, 0.5];
-  window.addEventListener('pointermove', (e) => {
-    mouse = [e.clientX / window.innerWidth, 1.0 - e.clientY / window.innerHeight];
-  }, { passive: true });
-
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = canvas.clientWidth * dpr;
-    canvas.height = canvas.clientHeight * dpr;
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  };
-  resize();
-  window.addEventListener('resize', resize);
 
   const start = performance.now();
   const loop = (now) => {
