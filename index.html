@@ -1,169 +1,357 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Vansh Chauhan — Data Analyst Portfolio</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a1d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3Evc%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    try { var t = localStorage.getItem('theme'); } catch (e) {}
-    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  </script>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <a class="logo" href="#hero">vc.</a>
-    <nav id="nav">
-      <a href="#hero">Home</a>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="right">
-      <button class="btn round" id="theme" aria-label="Toggle theme"></button>
-      <a class="btn solid cv" id="cv" href="https://drive.google.com/file/d/1dgYRSEGxHh-P3CNDV2JHrSLIo8DIjcGG/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-        <span>Download CV</span> &darr;
-      </a>
-      <button class="btn round" id="menu" aria-label="Menu">&#9776;</button>
-    </div>
-  </header>
-
-  <section id="hero">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="title">
-      <h1>Vansh Chauhan</h1>
-      <p>Data Analyst &middot; BCA Graduate &middot; Turning Raw Data Into Insights</p>
-      <a class="btn" href="#projects">View projects &darr;</a>
-    </div>
-    <div class="foot-hero">
-      <span>Mumbai, IN &bull; <span id="clock"></span></span>
-      <span class="social" id="social">
-        <a href="https://github.com/CodeVansh-22" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-        <a href="https://www.linkedin.com/in/vanshchauhan22" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vanshchauhand@gmail.com" target="_blank" rel="noopener noreferrer">Email &nearr;</a>
-      </span>
-    </div>
-  </section>
-
-  <section id="about" class="reveal">
-    <div class="split">
-      <div class="photo">
-        <span>VC</span>
-        <img src="assets/vansh-portrait.webp" alt="Vansh Sunil Chauhan" onload="this.previousElementSibling.remove()" onerror="this.remove()">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vansh Chauhan — Data Analyst Portfolio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a1d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3Evc%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        t ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#hero">vc.</a>
+      <nav id="nav">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="right">
+        <button class="btn round" id="theme" aria-label="Toggle theme"></button>
+        <a
+          class="btn solid cv"
+          id="cv"
+          href="https://drive.google.com/file/d/1dgYRSEGxHh-P3CNDV2JHrSLIo8DIjcGG/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Download CV</span> &darr;
+        </a>
+        <button class="btn round" id="menu" aria-label="Menu">&#9776;</button>
       </div>
-      <div>
-        <p class="tag">01 / About</p>
-        <h2>About me</h2>
-        <p class="lead">I&rsquo;m Vansh Sunil Chauhan, a data analyst based in Mumbai.</p>
-        <p class="mute">
-          I turn messy datasets into clear KPI dashboards with Excel (Power Query, Power Pivot, DAX), Power BI, SQL, and Python. In our TY group project <strong>ActiveLife</strong>, I also owned authentication and GenAI API integration.
+    </header>
+
+    <section id="hero">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="title">
+        <h1>Vansh Chauhan</h1>
+        <p>
+          Data Analyst &middot; BCA Graduate &middot; Turning Raw Data Into
+          Insights
         </p>
+        <a class="btn" href="#projects">View projects &darr;</a>
       </div>
-    </div>
-  </section>
+      <div class="foot-hero">
+        <span>Mumbai, IN &bull; <span id="clock"></span></span>
+        <span class="social" id="social">
+          <a
+            href="https://github.com/CodeVansh-22"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub &nearr;</a
+          >
+          <a
+            href="https://www.linkedin.com/in/vanshchauhan22"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn &nearr;</a
+          >
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=vanshchauhand@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Email &nearr;</a
+          >
+        </span>
+      </div>
+    </section>
 
-  <section id="projects" class="reveal">
-    <p class="tag">02 / Projects</p>
-    <h2>Selected work</h2>
+    <section id="about" class="reveal">
+      <div class="split">
+        <div class="photo">
+          <span>VC</span>
+          <img
+            src="assets/vansh-portrait.webp"
+            alt="Vansh Sunil Chauhan"
+            onload="this.previousElementSibling.remove()"
+            onerror="this.remove()"
+          />
+        </div>
+        <div>
+          <p class="tag">01 / About</p>
+          <h2>About me</h2>
+          <p class="lead">
+            I&rsquo;m Vansh Sunil Chauhan, a data analyst based in Mumbai.
+          </p>
+          <p class="mute">
+            I turn messy datasets into clear KPI dashboards with Excel (Power
+            Query, Power Pivot, DAX), Power BI, SQL, and Python. In our TY group
+            project <strong>ActiveLife</strong>, I also owned authentication and
+            GenAI API integration.
+          </p>
+        </div>
+      </div>
+    </section>
 
-    <article class="project">
-      <div class="shot cafe">
-        <div class="empty">Add assets/cafe-dashboard.webp</div>
-        <img src="assets/cafe-dashboard.webp" alt="Cafe sales dashboard" onload="this.previousElementSibling.remove()" onerror="this.remove()">
-      </div>
-      <div>
-        <p class="tag">Data Analytics &middot; Dec 2026</p>
-        <h3>Cafe Sales Dashboard</h3>
-        <p class="mute">Cleaned 10,000 records and built an interactive KPI dashboard, published on GitHub as <code>Cafe_Sales_Dashboard</code>.</p>
-        <p class="live"><a class="btn" href="https://github.com/CodeVansh-22/Cafe_Sales_Dashboard" target="_blank" rel="noopener noreferrer">View &nearr;</a></p>
-        <div class="chips"><span>Excel</span><span>Power Query</span><span>Power Pivot</span><span>DAX</span></div>
-      </div>
-    </article>
-    <article class="project">
-      <div class="shot bank">
-        <div class="empty">Add assets/bank-loan-dashboard.webp</div>
-        <img src="assets/bank-loan-dashboard.webp" alt="Bank loan analytics dashboard" onload="this.previousElementSibling.remove()" onerror="this.remove()">
-      </div>
-      <div>
-        <p class="tag">Data Analytics &middot; In progress &middot; Dec 2026</p>
-        <h3>Bank Loan Analytics Dashboard</h3>
-        <p class="mute">Performing data cleaning and feature engineering in Python on <code>financial_loan.csv</code> (38,576 rows), paired with a multi-page Power BI dashboard using DAX measures.</p>
-        <!-- Link ready hone par PASTE_BANK_LOAN_LINK badlo aur ye comment hata do
+    <section id="projects" class="reveal">
+      <p class="tag">02 / Projects</p>
+      <h2>Selected work</h2>
+
+      <article class="project">
+        <div class="shot cafe">
+          <div class="empty">Add assets/cafe-dashboard.webp</div>
+          <img
+            src="assets/cafe-dashboard.webp"
+            alt="Cafe sales dashboard"
+            onload="this.previousElementSibling.remove()"
+            onerror="this.remove()"
+          />
+        </div>
+        <div>
+          <p class="tag">Data Analytics &middot; Dec 2026</p>
+          <h3>Cafe Sales Dashboard</h3>
+          <p class="mute">
+            Cleaned 10,000 records and built an interactive KPI dashboard,
+            published on GitHub as <code>Cafe_Sales_Dashboard</code>.
+          </p>
+          <p class="live">
+            <a
+              class="btn"
+              href="https://github.com/CodeVansh-22/Cafe_Sales_Dashboard"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View &nearr;</a
+            >
+          </p>
+          <div class="chips">
+            <span>Excel</span><span>Power Query</span><span>Power Pivot</span
+            ><span>DAX</span>
+          </div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="shot bank">
+          <div class="empty">Add assets/bank-loan-dashboard.webp</div>
+          <img
+            src="assets/bank-loan-dashboard.webp"
+            alt="Bank loan analytics dashboard"
+            onload="this.previousElementSibling.remove()"
+            onerror="this.remove()"
+          />
+        </div>
+        <div>
+          <p class="tag">
+            Data Analytics &middot; In progress &middot; Dec 2026
+          </p>
+          <h3>Bank Loan Analytics Dashboard</h3>
+          <p class="mute">
+            Performing data cleaning and feature engineering in Python on
+            <code>financial_loan.csv</code> (38,576 rows), paired with a
+            multi-page Power BI dashboard using DAX measures.
+          </p>
+          <!-- Link ready hone par PASTE_BANK_LOAN_LINK badlo aur ye comment hata do
         <p class="live"><a class="btn" href="PASTE_BANK_LOAN_LINK" target="_blank" rel="noopener noreferrer">View &nearr;</a></p>
         -->
-        <div class="chips"><span>Python</span><span>Power BI</span><span>DAX</span></div>
-      </div>
-    </article>
-    <article class="project">
-      <div class="shot it">
-        <div class="empty">Add assets/big4-it-dashboard.webp</div>
-        <img src="assets/big4-it-dashboard.webp" alt="Indian IT companies Power BI dashboard" onload="this.previousElementSibling.remove()" onerror="this.remove()">
-      </div>
-      <div>
-        <p class="tag">Data Analytics &middot; Power BI</p>
-        <h3>Big 4 Indian IT Companies: Enterprise Analytics</h3>
-        <p class="mute">A 5-page executive dashboard across TCS, Infosys, Wipro and HCLTech (<code>Employees</code>, <code>Projects</code>, <code>Clients</code> and <code>Company_Financials</code>), covering headcount, revenue, profit margins, time intelligence, interactive UX and 4 company-specific RLS roles.</p>
-        <p class="live"><a class="btn" href="https://github.com/CodeVansh-22/big4-indian-it-enterprise-analytics-powerbi" target="_blank" rel="noopener noreferrer">View &nearr;</a></p>
-        <div class="chips"><span>Power Query</span><span>Star Schema</span><span>DAX</span><span>RLS</span><span>Bookmarks</span><span>Parameters</span></div>
-      </div>
-    </article>
-    <article class="project">
-      <div class="shot">
-        <div class="empty">Add assets/activelife-hero.webp</div>
-        <img src="assets/activelife-hero.webp" alt="ActiveLife dashboard" onload="this.previousElementSibling.remove()" onerror="this.remove()">
-      </div>
-      <div>
-        <p class="tag">College TY Group Project &middot; Full-Stack Web App &middot; Mar&ndash;Apr 2026</p>
-        <h3>ActiveLife</h3>
-        <p class="mute">A responsive fitness management web application with secure JWT authentication and BMI tracking. It manages fitness programs, memberships and user data using MongoDB, and integrates diet suggestions, workout management and trainer appointment booking.</p>
-        <div class="role">
-          <b>My role</b><br>
-          I manage the authentication system and integrate the APIs of GenAI tools.
+          <div class="chips">
+            <span>Python</span><span>Power BI</span><span>DAX</span>
+          </div>
         </div>
-        <p class="live"><a class="btn" href="https://activelife-mu.vercel.app" target="_blank" rel="noopener noreferrer">Live app &nearr;</a></p>
-        <div class="chips"><span>React</span><span>Python Flask</span><span>MongoDB</span><span>OpenRouter API</span><span>Gemini API</span></div>
-      </div>
-    </article>
-  </section>
+      </article>
+      <article class="project">
+        <div class="shot it">
+          <div class="empty">Add assets/big4-it-dashboard.webp</div>
+          <img
+            src="assets/big4-it-dashboard.webp"
+            alt="Indian IT companies Power BI dashboard"
+            onload="this.previousElementSibling.remove()"
+            onerror="this.remove()"
+          />
+        </div>
+        <div>
+          <p class="tag">Data Analytics &middot; Power BI</p>
+          <h3>Big 4 Indian IT Companies: Enterprise Analytics</h3>
+          <p class="mute">
+            A 5-page executive dashboard across TCS, Infosys, Wipro and HCLTech
+            (<code>Employees</code>, <code>Projects</code>,
+            <code>Clients</code> and <code>Company_Financials</code>), covering
+            headcount, revenue, profit margins, time intelligence, interactive
+            UX and 4 company-specific RLS roles.
+          </p>
+          <p class="live">
+            <a
+              class="btn"
+              href="https://github.com/CodeVansh-22/big4-indian-it-enterprise-analytics-powerbi"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View &nearr;</a
+            >
+          </p>
+          <div class="chips">
+            <span>Power Query</span><span>Star Schema</span><span>DAX</span
+            ><span>RLS</span><span>Bookmarks</span><span>Parameters</span>
+          </div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="shot">
+          <div class="empty">Add assets/activelife-hero.webp</div>
+          <img
+            src="assets/activelife-hero.webp"
+            alt="ActiveLife dashboard"
+            onload="this.previousElementSibling.remove()"
+            onerror="this.remove()"
+          />
+        </div>
+        <div>
+          <p class="tag">
+            College TY Group Project &middot; Full-Stack Web App &middot;
+            Mar&ndash;Apr 2026
+          </p>
+          <h3>ActiveLife</h3>
+          <p class="mute">
+            A responsive fitness management web application with secure JWT
+            authentication and BMI tracking. It manages fitness programs,
+            memberships and user data using MongoDB, and integrates diet
+            suggestions, workout management and trainer appointment booking.
+          </p>
+          <div class="role">
+            <b>My role</b><br />
+            I manage the authentication system and integrate the APIs of GenAI
+            tools.
+          </div>
+          <p class="live">
+            <a
+              class="btn"
+              href="https://activelife-mu.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Live app &nearr;</a
+            >
+          </p>
+          <div class="chips">
+            <span>React</span><span>Python Flask</span><span>MongoDB</span
+            ><span>OpenRouter API</span><span>Gemini API</span>
+          </div>
+        </div>
+      </article>
+    </section>
 
-  <section id="certifications" class="reveal">
-    <p class="tag">03 / Certifications</p>
-    <h2>Certifications &amp; Simulations</h2>
-    <div class="row">
-      <b>Tata iQ GenAI Data Analytics Simulation (Forage)</b>
-      <span class="mute">Python EDA on delinquency data &amp; responsible AI collections strategy &middot; Dec 2026<br><a class="btn" style="margin-top:12px" href="https://drive.google.com/file/d/1TQbUMR2z8hAYcwK-TCUbMKf1DtoNum6N/view?usp=sharing" target="_blank" rel="noopener noreferrer">Check Certificate &nearr;</a></span>
-    </div>
-    <div class="row">
+    <section id="certifications" class="reveal">
+      <p class="tag">03 / Certifications</p>
+      <h2>Certifications &amp; Simulations</h2>
+      <div class="row">
+        <b>Tata iQ GenAI Data Analytics Simulation (Forage)</b>
+        <span class="mute"
+          >Python EDA on delinquency data &amp; responsible AI collections
+          strategy &middot; Dec 2026<br /><a
+            class="btn"
+            style="margin-top: 12px"
+            href="https://drive.google.com/file/d/1TQbUMR2z8hAYcwK-TCUbMKf1DtoNum6N/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Check Certificate &nearr;</a
+          ></span
+        >
+      </div>
+      <div class="row">
         <b>SQL (Basic) — HackerRank</b>
-        <span class="mute">Passed the HackerRank SQL (Basic) skill certification test · Nov 2026<br><a class="btn" style="margin-top:12px" href="https://drive.google.com/file/d/1ZLrmHujSoU5hwi3KWPr3Um5uACfXFqF9/view?usp=sharing" target="_blank" rel="noopener noreferrer">Check Certificate ↗</a></span>
+        <span class="mute"
+          >Passed the HackerRank SQL (Basic) skill certification test · Nov
+          2026<br /><a
+            class="btn"
+            style="margin-top: 12px"
+            href="https://drive.google.com/file/d/1ZLrmHujSoU5hwi3KWPr3Um5uACfXFqF9/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Check Certificate ↗</a
+          ></span
+        >
       </div>
-  <div class="row">
-      <b>AI Tools and ChatGPT Workshop (be10x)</b>
-      <span class="mute">Creating presentations, analyzing data & coding/debugging with AI · May 2026<br><a class="btn" style="margin-top:12px" href="https://drive.google.com/file/d/1WRxio17-L4fkDuoPp8UsPTd_PgABrljp/view?usp=sharing" target="_blank" rel="noopener noreferrer">Check Certificate ↗</a></span>
-    </div>
-  </section>
+      <div class="row">
+        <b>AI Tools and ChatGPT Workshop (be10x)</b>
+        <span class="mute"
+          >Creating presentations, analyzing data & coding/debugging with AI ·
+          May 2026<br /><a
+            class="btn"
+            style="margin-top: 12px"
+            href="https://drive.google.com/file/d/1WRxio17-L4fkDuoPp8UsPTd_PgABrljp/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Check Certificate ↗</a
+          ></span
+        >
+      </div>
+      <div class="row">
+        <b>HTML &amp; CSS Course — Saraswati Computers</b>
+        <span class="mute"
+          >Completed HTML &amp; CSS course with Grade "A" · Jan 2024<br />
+          <a
+            class="btn"
+            style="margin-top: 12px"
+            href="https://drive.google.com/file/d/1KBWnxfoFlFGT4rIys86BBVMpOgci7IF3/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Check Certificate ↗</a
+          ></span
+        >
+      </div>
+    </section>
 
-  <section id="contact" class="reveal">
-    <p class="tag">04 / Contact</p>
-    <h2>Let&rsquo;s talk</h2>
-    <p class="mute">Have an internship or a project in mind? I&rsquo;d love to hear from you.</p>
-    <div class="center" id="links">
-      <a class="btn solid" href="https://mail.google.com/mail/?view=cm&fs=1&to=vanshchauhand@gmail.com" target="_blank" rel="noopener noreferrer">vanshchauhand@gmail.com &nearr;</a>
-      <a class="btn" href="https://www.linkedin.com/in/vanshchauhan22" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-      <a class="btn" href="https://github.com/CodeVansh-22" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-    </div>
-  </section>
+    <section id="contact" class="reveal">
+      <p class="tag">04 / Contact</p>
+      <h2>Let&rsquo;s talk</h2>
+      <p class="mute">
+        Have an internship or a project in mind? I&rsquo;d love to hear from
+        you.
+      </p>
+      <div class="center" id="links">
+        <a
+          class="btn solid"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=vanshchauhand@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          >vanshchauhand@gmail.com &nearr;</a
+        >
+        <a
+          class="btn"
+          href="https://www.linkedin.com/in/vanshchauhan22"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn &nearr;</a
+        >
+        <a
+          class="btn"
+          href="https://github.com/CodeVansh-22"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub &nearr;</a
+        >
+      </div>
+    </section>
 
-  <footer>
-    <span>&copy; 2026 Vansh Chauhan</span>
-    <a href="#hero">Back to top &uarr;</a>
-  </footer>
+    <footer>
+      <span>&copy; 2026 Vansh Chauhan</span>
+      <a href="#hero">Back to top &uarr;</a>
+    </footer>
 
-  <script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
