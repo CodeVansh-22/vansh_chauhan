@@ -610,3 +610,45 @@ footer {
     transition: none;
   }
 }
+
+
+/* ========================================
+   CUSTOM LOOK (delete this block to undo)
+======================================== */
+:root { --acc: #0f766e; --acc2: #d97706; --bg: #f6f7f4; }
+[data-theme="dark"] { --acc: #5eead4; --acc2: #fbbf24; --bg: #091113; --card: #101b1e; --line: #213337; --glass: rgba(16, 29, 32, 0.82); }
+
+h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; }
+h1 { font-size: clamp(50px, 8vw, 116px); }
+h2 { font-size: clamp(40px, 5.5vw, 76px); }
+h2::after { content: ""; display: block; width: 72px; height: 5px; margin-top: 18px; border-radius: 3px; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+#contact h2::after { margin-inline: auto; }
+
+nav, .btn { border-radius: 12px; }
+nav a { border-radius: 8px; }
+nav a.on, .btn.solid { background: var(--acc); color: var(--bg); }
+
+.photo { border-radius: 160px 160px 24px 24px; background: linear-gradient(160deg, #ccebe5, #f6e2bd); color: #134e4a; }
+.role { border-left-color: var(--acc2); }
+.shot { border-radius: 16px 56px 16px 56px; }
+.shot.retail { background: linear-gradient(150deg, #f6dfa4, #c98a2b); }
+
+@media (min-width: 1001px) {
+  .project:nth-of-type(even) { grid-template-columns: 1fr 1.15fr; }
+  .project:nth-of-type(even) .shot { order: 2; }
+}
+
+/* Experience timeline */
+.timeline { list-style: none; border-left: 2px solid var(--line); margin-left: 8px; }
+.job { position: relative; margin: 0 0 28px 32px; padding: 28px 32px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.job::before { content: ""; position: absolute; left: -41px; top: 32px; width: 16px; height: 16px; border-radius: 50%; background: var(--acc); border: 3px solid var(--bg); }
+.job h3 { font-size: 28px; margin: 6px 0 0; }
+.org { font-weight: 600; color: var(--acc2); margin-bottom: 14px; }
+.job ul { padding-left: 18px; color: var(--mute); }
+.job li { margin-bottom: 6px; }
+
+@media (max-width: 600px) {
+  h2 { font-size: 38px; }
+  .job { margin-left: 18px; padding: 20px; }
+  .job::before { left: -27px; }
+}

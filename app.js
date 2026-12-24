@@ -188,25 +188,25 @@ document.querySelectorAll("section").forEach((section) => {
     vec3 env(vec3 r) {
       vec3 base = mix(
         mix(
-          vec3(.55, .5, .75),
+          vec3(.45, .68, .66),
           vec3(1.),
           r.y * .5 + .5
         ),
         mix(
-          vec3(.03, .02, .08),
-          vec3(.2, .14, .4),
+          vec3(.01, .05, .06),
+          vec3(.06, .25, .28),
           r.y * .5 + .5
         ),
         dark
       );
 
-      base += vec3(.9, .35, .85) *
+      base += vec3(.95, .62, .2) *
         pow(
           max(dot(r, normalize(vec3(-.8, .2, .5))), 0.),
           5.
         );
 
-      base += vec3(.2, .6, 1.) *
+      base += vec3(.1, .8, .7) *
         pow(
           max(dot(r, normalize(vec3(.8, -.3, .4))), 0.),
           5.
@@ -245,12 +245,12 @@ document.querySelectorAll("section").forEach((section) => {
       );
 
       vec3 col = mix(
-        vec3(.32, .16, .62),
+        vec3(.03, .36, .36),
         env(reflect(-v, n)),
         .35 + .65 * f
       );
 
-      col = mix(col, film, .3);
+      col = mix(col, film, .12);
 
       float ring = smoothstep(
         .04,
@@ -306,26 +306,22 @@ document.querySelectorAll("section").forEach((section) => {
 
   /* ----------------------------------------
      DISC GEOMETRY
-     Rotated profile with rounded edges
+     Glass rings
   ---------------------------------------- */
 
-  const prof = [
-    [0, 0.14, 0, 1],
-    [0.9, 0.14, 0, 1],
-  ];
+  // ring (torus) cross-section
+  const prof = [];
 
-  for (let i = 0; i <= 10; i++) {
-    const a = Math.PI / 2 - (i * Math.PI) / 10;
+  for (let i = 0; i <= 24; i++) {
+    const a = Math.PI / 2 - (i * Math.PI * 2) / 24;
 
     prof.push([
-      0.9 + 0.1 * Math.cos(a),
-      0.14 * Math.sin(a),
+      0.76 + 0.2 * Math.cos(a),
+      0.2 * Math.sin(a),
       Math.cos(a),
       Math.sin(a),
     ]);
   }
-
-  prof.push([0.9, -0.14, 0, -1], [0, -0.14, 0, -1]);
 
   /* ----------------------------------------
      VERTEX DATA GENERATION
@@ -451,29 +447,6 @@ document.querySelectorAll("section").forEach((section) => {
     const asp = w / h;
     const F = 1 / Math.tan(0.35);
 
-    /* ----------------------------------------
-       PROJECTION MATRIX
-    ---------------------------------------- */
-
-    gl.uniformMatrix4fv(uP, false, [
-      F / asp,
-      0,
-      0,
-      0,
-      0,
-      F,
-      0,
-      0,
-      0,
-      0,
-      -1.02,
-      -1,
-      0,
-      0,
-      -0.2,
-      0,
-    ]);
-
     gl.uniform1f(uD, root.dataset.theme === "dark" ? 1 : 0);
 
     gl.uniform1f(uT, t);
@@ -493,7 +466,7 @@ document.querySelectorAll("section").forEach((section) => {
 
         x: u * half * 1.25,
 
-        y: -1.7 + u * u * 2.1 + Math.sin(t * 0.8 + i) * 0.07,
+        y: -1.3 + Math.sin(u * 4.5 + t * 0.5) * 0.3 + Math.sin(t * 0.8 + i) * 0.07,
 
         z: u * u * 1.6 - 1,
 
@@ -560,11 +533,11 @@ document.querySelectorAll("section").forEach((section) => {
         0,
         0,
         0,
-        -1.02,
+        -1.069,
         -1,
         0,
         0,
-        9 * 1.02 - 0.2,
+        9 * 1.069 - 2.069,
         9,
       ]);
 
